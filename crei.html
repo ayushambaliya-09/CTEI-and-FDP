@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CTEI Launch Animation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Poppins,sans-serif;
+}
+
+body{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#f05b43,#ff8a65);
+  overflow:hidden;
+}
+
+.card{
+  width:min(92%,750px);
+  min-height:480px;
+  background:#fff;
+  border-radius:30px;
+  box-shadow:0 25px 50px rgba(0,0,0,.25);
+  padding:50px;
+  position:relative;
+  overflow:hidden;
+  text-align:center;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+
+/* Initial */
+
+.logo{
+  width:min(250px,70%);
+  margin-bottom:30px;
+  transition:.8s;
+}
+
+h2{
+  color:#333;
+  margin-bottom:35px;
+  transition:.8s;
+}
+
+.btn{
+  border:none;
+  background:#f05b43;
+  color:#fff;
+  padding:16px 35px;
+  border-radius:14px;
+  font-size:1rem;
+  font-weight:600;
+  cursor:pointer;
+  box-shadow:0 10px 25px rgba(240,91,67,.35);
+  transition:.3s;
+}
+
+.btn:hover{
+  transform:translateY(-4px);
+}
+
+.hide{
+  opacity:0;
+  transform:translateY(-40px) scale(.85);
+}
+
+/* Ribbon */
+
+.ribbon-wrap{
+  position:absolute;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  opacity:0;
+  pointer-events:none;
+}
+
+.ribbon-wrap.show{
+  opacity:1;
+}
+
+.ribbon-left,
+.ribbon-right{
+  height:24px;
+  width:100%;
+  background:
+  linear-gradient(
+    to bottom,
+    #ff917f,
+    #f05b43 45%,
+    #d43d25
+  );
+
+  box-shadow:
+    inset 0 2px 4px rgba(255,255,255,.4),
+    inset 0 -2px 4px rgba(0,0,0,.15),
+    0 8px 15px rgba(0,0,0,.18);
+
+  transform:translateY(-350px);
+}
+
+.ribbon-left{
+  transform-origin:right center;
+}
+
+.ribbon-right{
+  transform-origin:left center;
+}
+
+.ribbon-wrap.show .ribbon-left,
+.ribbon-wrap.show .ribbon-right{
+  animation:ribbonDrop 1s cubic-bezier(.25,.9,.3,1.1) forwards;
+}
+
+@keyframes ribbonDrop{
+  0%{
+    transform:translateY(-350px);
+  }
+  80%{
+    transform:translateY(25px);
+  }
+  100%{
+    transform:translateY(0);
+  }
+}
+
+/* Bow */
+
+.bow{
+  width:60px;
+  height:60px;
+  background:#f05b43;
+  border-radius:50%;
+  position:absolute;
+  box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+/* Scissor */
+
+.scissor{
+  position:absolute;
+  top:50%;
+  left:-120px;
+  transform:translateY(-50%);
+  font-size:5rem;
+  z-index:10;
+}
+
+.scissor.cut{
+  animation:moveScissor 2s ease forwards;
+}
+
+@keyframes moveScissor{
+
+  0%{
+    left:-120px;
+    transform:
+      translateY(-50%)
+      rotate(-20deg);
+  }
+
+  20%{
+    transform:
+      translateY(-50%)
+      rotate(12deg);
+  }
+
+  40%{
+    transform:
+      translateY(-50%)
+      rotate(-10deg);
+  }
+
+  60%{
+    left:45%;
+    transform:
+      translateY(-50%)
+      rotate(12deg);
+  }
+
+  80%{
+    left:50%;
+    transform:
+      translate(-50%,-50%)
+      rotate(-15deg)
+      scale(1.15);
+  }
+
+  100%{
+    left:50%;
+    transform:
+      translate(-50%,-50%)
+      rotate(0)
+      scale(1);
+  }
+}
+
+/* Breaking */
+
+.ribbon-left.break{
+  animation:leftFall 1.2s ease forwards;
+}
+
+.ribbon-right.break{
+  animation:rightFall 1.2s ease forwards;
+}
+
+@keyframes leftFall{
+  100%{
+    transform:
+      translate(-250px,220px)
+      rotate(-90deg);
+    opacity:0;
+  }
+}
+
+@keyframes rightFall{
+  100%{
+    transform:
+      translate(250px,220px)
+      rotate(90deg);
+    opacity:0;
+  }
+}
+
+.bow.break{
+  animation:bowDrop 1s ease forwards;
+}
+
+@keyframes bowDrop{
+  100%{
+    transform:
+      translateY(250px)
+      rotate(360deg);
+    opacity:0;
+  }
+}
+
+/* Burst */
+
+.spark{
+  position:absolute;
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:#ffd166;
+}
+
+/* Confetti */
+
+.confetti{
+  position:absolute;
+  width:14px;
+  height:14px;
+  border-radius:3px;
+}
+
+/* Result */
+
+.result{
+  position:absolute;
+  inset:0;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+
+  opacity:0;
+  pointer-events:none;
+}
+
+.result.show{
+  opacity:1;
+}
+
+.final-logo{
+  width:min(280px,75%);
+  opacity:0;
+  transform:scale(.4);
+}
+
+.result.show .final-logo{
+  animation:logoPop 1s ease forwards;
+}
+
+@keyframes logoPop{
+  70%{
+    opacity:1;
+    transform:scale(1.1);
+  }
+  100%{
+    opacity:1;
+    transform:scale(1);
+  }
+}
+
+.final-title{
+  margin-top:35px;
+  text-align:center;
+  font-size:clamp(1.6rem,4vw,3rem);
+  font-weight:700;
+  line-height:1.4;
+
+  background:
+  linear-gradient(
+    135deg,
+    #f05b43,
+    #ff8a65
+  );
+
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+
+  opacity:0;
+  transform:translateY(40px);
+}
+
+.result.show .final-title{
+  animation:textUp .8s .6s ease forwards;
+}
+
+@keyframes textUp{
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.paper{
+  position:absolute;
+  width:14px;
+  height:22px;
+  border-radius:3px;
+  pointer-events:none;
+  z-index:999;
+}
+
+@keyframes paperFall{
+  0%{
+    opacity:1;
+    transform:
+      translate(0,0)
+      rotate(0deg);
+  }
+
+  100%{
+    opacity:0;
+    transform:
+      translate(
+        var(--x),
+        var(--y)
+      )
+      rotate(
+        var(--r)
+      );
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="card" id="card">
+
+  <img
+    src="https://ckvysqqxgrqtqyjtdfhj.supabase.co/storage/v1/object/public/Public%20Files/TEACH%20Logo%20with%20Tagline.png"
+    class="logo"
+    id="logo"
+  >
+
+  <h2 id="heading">
+    Centre for Teaching Excellence and Inclusion (CTEI)
+  </h2>
+
+  <button class="btn" id="btn">
+    Launch CTEI
+  </button>
+
+  <div class="ribbon-wrap" id="ribbonWrap">
+
+    <div class="ribbon-left" id="ribbonLeft"></div>
+    <div class="ribbon-right" id="ribbonRight"></div>
+    <div class="bow" id="bow"></div>
+
+    <div class="scissor" id="scissor">
+      ✂️
+    </div>
+
+  </div>
+
+  <div class="result" id="result">
+
+    <img
+      src="https://ckvysqqxgrqtqyjtdfhj.supabase.co/storage/v1/object/public/Public%20Files/TEACH%20Logo%20with%20Tagline.png"
+      class="final-logo"
+    >
+
+    <h1 class="final-title">
+      Centre for Teaching Excellence
+      <br>
+      and Inclusion (CTEI)
+    </h1>
+
+  </div>
+
+</div>
+
+<script>
+const btn = document.getElementById("btn");
+const logo = document.getElementById("logo");
+const heading = document.getElementById("heading");
+const ribbonWrap = document.getElementById("ribbonWrap");
+const ribbonLeft = document.getElementById("ribbonLeft");
+const ribbonRight = document.getElementById("ribbonRight");
+const bow = document.getElementById("bow");
+const scissor = document.getElementById("scissor");
+const card = document.getElementById("card");
+const result = document.getElementById("result");
+
+btn.onclick = () => {
+
+  logo.classList.add("hide");
+  heading.classList.add("hide");
+  btn.classList.add("hide");
+
+  setTimeout(() => {
+    ribbonWrap.classList.add("show");
+  }, 500);
+
+  setTimeout(() => {
+    scissor.classList.add("cut");
+  }, 1300);
+
+  setTimeout(() => {
+    ribbonLeft.classList.add("break");
+    ribbonRight.classList.add("break");
+    bow.classList.add("break");
+
+    burst();
+    confetti();
+  }, 3000);
+
+  setTimeout(() => {
+    ribbonWrap.style.display = "none";
+    result.classList.add("show");
+
+    setTimeout(() => {
+      paperBomb();
+    }, 800);
+
+  }, 4300);
+};
+
+function burst(){
+
+  for(let i=0;i<20;i++){
+
+    const s = document.createElement("div");
+    s.className = "spark";
+
+    s.style.left = "50%";
+    s.style.top = "50%";
+
+    card.appendChild(s);
+
+    const angle = Math.random()*360;
+    const d = 100 + Math.random()*80;
+
+    s.animate([
+      {
+        opacity:1,
+        transform:"translate(-50%,-50%) scale(1)"
+      },
+      {
+        opacity:0,
+        transform:
+        `translate(
+          calc(-50% + ${Math.cos(angle*Math.PI/180)*d}px),
+          calc(-50% + ${Math.sin(angle*Math.PI/180)*d}px)
+        ) scale(0)`
+      }
+    ],{
+      duration:700,
+      easing:"ease-out"
+    });
+
+    setTimeout(() => s.remove(),700);
+  }
+}
+
+function confetti(){
+
+  const colors = [
+    "#f05b43",
+    "#ffd166",
+    "#ff8a65",
+    "#febe48"
+  ];
+
+  for(let i=0;i<70;i++){
+
+    const c = document.createElement("div");
+    c.className = "confetti";
+
+    c.style.background =
+      colors[Math.floor(Math.random()*colors.length)];
+
+    c.style.left = "50%";
+    c.style.top = "50%";
+
+    card.appendChild(c);
+
+    const angle = Math.random()*360;
+    const d = 250 + Math.random()*200;
+
+    c.animate([
+      {
+        opacity:1,
+        transform:"translate(-50%,-50%)"
+      },
+      {
+        opacity:0,
+        transform:
+        `translate(
+          calc(-50% + ${Math.cos(angle*Math.PI/180)*d}px),
+          calc(-50% + ${Math.sin(angle*Math.PI/180)*d}px)
+        )
+        rotate(${720+Math.random()*360}deg)`
+      }
+    ],{
+      duration:1800,
+      easing:"ease-out"
+    });
+
+    setTimeout(() => c.remove(),1800);
+  }
+}
+
+function paperBomb(){
+
+  const colors = [
+    "#f05b43",
+    "#ffd166",
+    "#06d6a0",
+    "#118ab2",
+    "#ef476f",
+    "#9c27b0",
+    "#ffffff"
+  ];
+
+  for(let i = 0; i < 180; i++){
+
+    const p = document.createElement("div");
+    p.className = "paper";
+
+    p.style.background =
+      colors[Math.floor(Math.random() * colors.length)];
+
+    /* Start from bottom center */
+    p.style.left = "50%";
+    p.style.bottom = "0";
+
+    card.appendChild(p);
+
+    const x =
+      (Math.random() - 0.5) * 1000;
+
+    const y =
+      -(300 + Math.random() * 500);
+
+    const rotate =
+      Math.random() * 720;
+
+    p.animate(
+      [
+        {
+          opacity:1,
+          transform:
+            "translate(-50%,0) rotate(0deg)"
+        },
+        {
+          opacity:1,
+          transform:
+            `translate(
+              calc(-50% + ${x}px),
+              ${y}px
+            )
+            rotate(${rotate}deg)`
+        },
+        {
+          opacity:0,
+          transform:
+            `translate(
+              calc(-50% + ${x}px),
+              ${y + 200}px
+            )
+            rotate(${rotate + 360}deg)`
+        }
+      ],
+      {
+        duration:3000,
+        easing:"ease-out"
+      }
+    );
+
+    setTimeout(() => p.remove(), 3000);
+  }
+}
+</script>
+
+</body>
+</html>
